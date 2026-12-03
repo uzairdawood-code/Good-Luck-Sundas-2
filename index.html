@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1a">
+  <meta name="description" content="A quiet jar of calm, focus, and good wishes for Sundas's first exam.">
+  <title>For Sundas — December 7</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #080d1a;
+      --night-mid: #0d1529;
+      --night-light: #141f3d;
+      --gold: #e8c574;
+      --gold-soft: #cba85f;
+      --cream-gold: #f5dfb0;
+      --muted: #a8b0c3;
+      --glass: rgba(16, 24, 44, 0.72);
+      --glass-border: rgba(232, 197, 116, 0.2);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", Arial, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 320px;
+      background: var(--night);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% -5%, rgba(51, 69, 111, 0.38), transparent 48%),
+        radial-gradient(ellipse at 5% 72%, rgba(109, 78, 35, 0.1), transparent 32%),
+        linear-gradient(145deg, #080d1a 0%, #0c1428 54%, #141f3d 100%);
+      color: #f5f0e7;
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    #starfield {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.74;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      width: min(1040px, calc(100% - 40px));
+      min-height: 100vh;
+      min-height: 100svh;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 auto;
+      padding: clamp(26px, 4.4vh, 46px) 0 22px;
+    }
+
+    .site-header {
+      width: 100%;
+      margin-bottom: 23px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 11px;
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      line-height: 1.5;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      width: 19px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 197, 116, 0.8));
+      content: "";
+    }
+
+    .eyebrow::after {
+      transform: scaleX(-1);
+    }
+
+    h1 {
+      max-width: 100%;
+      margin: 0;
+      color: var(--cream-gold);
+      font-family: var(--serif);
+      font-size: clamp(50px, 7vw, 72px);
+      font-weight: 500;
+      letter-spacing: 0.012em;
+      line-height: 0.95;
+      text-wrap: balance;
+      transition: font-size 0.35s ease, color 0.35s ease;
+    }
+
+    h1.is-exam-day {
+      max-width: 850px;
+      margin: 0 auto;
+      color: #ffe8ae;
+      font-size: clamp(34px, 5.8vw, 58px);
+      line-height: 1;
+    }
+
+    .subtitle {
+      max-width: 620px;
+      margin: 14px auto 0;
+      color: #b5bdce;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.8;
+      text-wrap: pretty;
+    }
+
+    .countdown-card {
+      position: relative;
+      width: min(540px, 100%);
+      padding: 16px 20px 18px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      border-radius: 15px;
+      background:
+        linear-gradient(145deg, rgba(22, 33, 58, 0.79), rgba(16, 24, 44, 0.72));
+      box-shadow:
+        0 16px 48px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .countdown-card::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 42%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 223, 176, 0.62), transparent);
+      content: "";
+      transform: translateX(-50%);
+    }
+
+    .countdown-title {
+      margin: 0 0 12px;
+      color: #d8c79f;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.19em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .timer-cell {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .timer-cell + .timer-cell::before {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      width: 1px;
+      height: 34px;
+      background: linear-gradient(180deg, transparent, rgba(232, 197, 116, 0.22), transparent);
+      content: "";
+    }
+
+    .timer-value {
+      color: #f4dfb1;
+      font-family: var(--serif);
+      font-size: clamp(34px, 5vw, 44px);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 0.95;
+    }
+
+    .timer-label {
+      color: #9fa8bb;
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .experience {
+      display: grid;
+      width: min(920px, 100%);
+      grid-template-columns: minmax(250px, 0.84fr) minmax(0, 1.16fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 62px);
+      margin: 23px auto 0;
+    }
+
+    .jar-column {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .jar-scene {
+      position: relative;
+      display: grid;
+      width: 250px;
+      height: 250px;
+      place-items: center;
+    }
+
+    .jar-button {
+      position: relative;
+      display: block;
+      width: 238px;
+      height: 244px;
+      padding: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      cursor: pointer;
+      filter: drop-shadow(0 14px 21px rgba(0, 0, 0, 0.3));
+      transform: translateY(0);
+      transition:
+        transform 0.42s cubic-bezier(0.2, 0.75, 0.2, 1),
+        filter 0.42s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .jar-button::before {
+      position: absolute;
+      z-index: 0;
+      inset: 27px 26px 14px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(220, 178, 91, 0.2), transparent 69%);
+      content: "";
+      filter: blur(15px);
+      opacity: 0.55;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .jar-button:hover,
+    .jar-button:focus-visible {
+      filter: drop-shadow(0 18px 27px rgba(198, 151, 65, 0.25));
+      transform: translateY(-7px);
+    }
+
+    .jar-button:hover::before,
+    .jar-button:focus-visible::before {
+      opacity: 1;
+      transform: scale(1.16);
+    }
+
+    .jar-button:focus-visible {
+      border-radius: 32px;
+      outline: 2px solid rgba(245, 223, 176, 0.85);
+      outline-offset: 4px;
+    }
+
+    .jar-lid {
+      position: absolute;
+      z-index: 5;
+      top: 27px;
+      left: 50%;
+      width: 134px;
+      height: 24px;
+      border: 1px solid rgba(255, 231, 165, 0.88);
+      border-radius: 6px;
+      background:
+        linear-gradient(
+          180deg,
+          #fff0bd 0%,
+          #d1a547 17%,
+          #946b2b 27%,
+          #f7d984 39%,
+          #c0913d 65%,
+          #f3d486 80%,
+          #8d662a 100%
+        );
+      box-shadow:
+        0 5px 10px rgba(0, 0, 0, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.88),
+        inset 0 -2px 3px rgba(82, 54, 15, 0.34);
+      transform: translateX(-50%);
+    }
+
+    .jar-lid::before {
+      position: absolute;
+      top: -6px;
+      left: 13px;
+      width: calc(100% - 26px);
+      height: 7px;
+      border: 1px solid rgba(242, 213, 147, 0.88);
+      border-radius: 4px 4px 2px 2px;
+      background: linear-gradient(180deg, #f8e4ad, #b48231);
+      content: "";
+    }
+
+    .jar-lid::after {
+      position: absolute;
+      inset: 7px 3px auto;
+      height: 1px;
+      background: rgba(255, 238, 193, 0.75);
+      content: "";
+    }
+
+    .jar-neck {
+      position: absolute;
+      z-index: 2;
+      top: 49px;
+      left: 50%;
+      width: 105px;
+      height: 40px;
+      border: 1px solid rgba(218, 232, 255, 0.38);
+      border-radius: 10px 10px 5px 5px;
+      background:
+        linear-gradient(90deg, rgba(212, 228, 255, 0.13), rgba(255, 255, 255, 0.035) 32%, rgba(160, 190, 230, 0.1));
+      box-shadow:
+        inset 3px 0 7px rgba(255, 255, 255, 0.08),
+        inset -3px 0 7px rgba(255, 255, 255, 0.06);
+      transform: translateX(-50%);
+    }
+
+    .jar-neck::after {
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      left: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(226, 237, 255, 0.18);
+      content: "";
+    }
+
+    .jar-vessel {
+      position: absolute;
+      z-index: 3;
+      top: 75px;
+      left: 50%;
+      width: 174px;
+      height: 152px;
+      overflow: hidden;
+      border: 1px solid rgba(221, 234, 255, 0.39);
+      border-radius: 21px 21px 36px 36px;
+      background:
+        linear-gradient(90deg,
+          rgba(221, 235, 255, 0.15) 0%,
+          rgba(224, 237, 255, 0.045) 13%,
+          rgba(67, 93, 139, 0.09) 48%,
+          rgba(215, 231, 255, 0.055) 83%,
+          rgba(223, 238, 255, 0.17) 100%),
+        linear-gradient(180deg, rgba(91, 126, 179, 0.08), rgba(14, 31, 61, 0.27));
+      box-shadow:
+        inset 5px 0 12px rgba(237, 245, 255, 0.1),
+        inset -5px 0 13px rgba(219, 234, 255, 0.08),
+        inset 0 0 18px rgba(172, 200, 242, 0.08),
+        0 7px 17px rgba(1, 7, 18, 0.18);
+      transform: translateX(-50%);
+    }
+
+    .jar-vessel::before {
+      position: absolute;
+      z-index: 2;
+      top: 13px;
+      bottom: 18px;
+      left: 12px;
+      width: 9px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.04));
+      content: "";
+      filter: blur(1px);
+      opacity: 0.38;
+    }
+
+    .jar-vessel::after {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 24px;
+      border-radius: 0 0 34px 34px;
+      background: linear-gradient(180deg, transparent, rgba(188, 216, 255, 0.1));
+      content: "";
+      pointer-events: none;
+    }
+
+    .jar-orb {
+      position: absolute;
+      z-index: 1;
+      display: block;
+      color: #ffe6a1;
+      font-family: var(--serif);
+      line-height: 1;
+      text-shadow:
+        0 0 5px rgba(255, 235, 175, 0.95),
+        0 0 13px rgba(241, 193, 89, 0.85),
+        0 0 24px rgba(236, 177, 65, 0.4);
+      animation: star-drift 4.2s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .orb-1 { top: 18%; left: 23%; font-size: 19px; animation-delay: -0.4s; }
+    .orb-2 { top: 35%; right: 19%; font-size: 16px; animation-delay: -2.1s; }
+    .orb-3 { top: 51%; left: 40%; font-size: 14px; animation-delay: -1.2s; }
+    .orb-4 { top: 18%; right: 34%; font-size: 12px; animation-delay: -3.1s; }
+    .orb-5 { top: 68%; left: 17%; font-size: 13px; animation-delay: -2.7s; }
+    .orb-6 { top: 72%; right: 19%; font-size: 18px; animation-delay: -0.9s; }
+
+    @keyframes star-drift {
+      0%, 100% {
+        opacity: 0.66;
+        transform: translate3d(0, 3px, 0) scale(0.94);
+      }
+      50% {
+        opacity: 1;
+        transform: translate3d(1px, -6px, 0) scale(1.08);
+      }
+    }
+
+    .jar-instruction {
+      margin: 0 0 13px;
+      color: #9da8bc;
+      font-size: 10px;
+      letter-spacing: 0.025em;
+    }
+
+    .jar-actions {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      min-height: 29px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0;
+      padding: 5px 13px;
+      border: 1px solid rgba(232, 197, 116, 0.17);
+      border-radius: 999px;
+      background: rgba(19, 29, 51, 0.7);
+      color: #c0c6d2;
+      font-size: 9px;
+      letter-spacing: 0.035em;
+      white-space: nowrap;
+    }
+
+    .progress-star {
+      color: var(--gold);
+      font-size: 12px;
+      line-height: 1;
+      text-shadow: 0 0 9px rgba(232, 197, 116, 0.5);
+    }
+
+    .progress-count {
+      color: var(--cream-gold);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exam-wish {
+      display: inline-flex;
+      min-height: 38px;
+      max-width: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 15px;
+      border: 1px solid rgba(232, 197, 116, 0.32);
+      border-radius: 999px;
+      background: rgba(21, 31, 53, 0.75);
+      color: #e3d0a1;
+      cursor: pointer;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.045em;
+      transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .exam-wish:hover {
+      border-color: rgba(245, 223, 176, 0.75);
+      background: rgba(39, 48, 68, 0.9);
+      box-shadow: 0 0 20px rgba(232, 197, 116, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .exam-wish:focus-visible {
+      outline: 2px solid var(--cream-gold);
+      outline-offset: 3px;
+    }
+
+    .exam-wish .button-star {
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    .exam-wish .button-arrow {
+      color: #bba06a;
+      font-size: 13px;
+      transition: transform 0.2s ease;
+    }
+
+    .exam-wish:hover .button-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    .exam-wish.is-exam-day {
+      border-color: rgba(255, 224, 151, 0.85);
+      background: linear-gradient(120deg, rgba(150, 111, 44, 0.55), rgba(70, 56, 37, 0.75));
+      color: #fff0c8;
+      box-shadow: 0 0 21px rgba(232, 197, 116, 0.22);
+      animation: exam-glow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes exam-glow {
+      0%, 100% { box-shadow: 0 0 10px rgba(232, 197, 116, 0.13); }
+      50% { box-shadow: 0 0 25px rgba(232, 197, 116, 0.34); }
+    }
+
+    .note-card {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      min-height: 306px;
+      align-items: center;
+      padding: clamp(25px, 4vw, 41px);
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      border-radius: 19px;
+      background:
+        radial-gradient(ellipse at 90% 5%, rgba(143, 111, 55, 0.11), transparent 42%),
+        linear-gradient(145deg, rgba(20, 30, 53, 0.83), rgba(16, 24, 44, 0.72));
+      box-shadow:
+        0 22px 58px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .note-card::before,
+    .note-card::after {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      border-color: rgba(232, 197, 116, 0.34);
+      content: "";
+      pointer-events: none;
+    }
+
+    .note-card::before {
+      top: 13px;
+      left: 13px;
+      border-top: 1px solid;
+      border-left: 1px solid;
+      border-radius: 5px 0 0;
+    }
+
+    .note-card::after {
+      right: 13px;
+      bottom: 13px;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+      border-radius: 0 0 5px;
+    }
+
+    .note-inner {
+      width: 100%;
+      transition:
+        opacity 0.24s ease,
+        transform 0.24s ease;
+    }
+
+    .note-inner.is-changing {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+
+    .note-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .note-kicker::before {
+      width: 16px;
+      height: 1px;
+      background: rgba(232, 197, 116, 0.65);
+      content: "";
+    }
+
+    .note-title {
+      max-width: 520px;
+      margin: 0;
+      color: var(--cream-gold);
+      font-family: var(--serif);
+      font-size: clamp(29px, 3.4vw, 39px);
+      font-weight: 500;
+      line-height: 1.02;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .note-body {
+      max-width: 555px;
+      margin: 17px 0 0;
+      color: #d0d5df;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+    }
+
+    .couplet-divider {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 10px;
+      margin: 19px 0 12px;
+      color: var(--gold-soft);
+    }
+
+    .couplet-divider::before,
+    .couplet-divider::after {
+      width: 31px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 197, 116, 0.58));
+      content: "";
+    }
+
+    .couplet-divider::after {
+      transform: scaleX(-1);
+    }
+
+    .couplet-divider span {
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .roman-urdu {
+      margin: 0;
+      color: #f0d9a9;
+      font-family: var(--serif);
+      font-size: clamp(19px, 2.4vw, 24px);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.31;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+      white-space: pre-line;
+    }
+
+    .site-footer {
+      margin-top: auto;
+      padding-top: 25px;
+      color: rgba(169, 178, 197, 0.56);
+      font-family: var(--serif);
+      font-size: 15px;
+      font-style: italic;
+      letter-spacing: 0.035em;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .page-shell {
+        width: min(500px, calc(100% - 30px));
+        padding-top: 30px;
+        padding-bottom: 20px;
+      }
+
+      .site-header {
+        margin-bottom: 20px;
+      }
+
+      .subtitle {
+        max-width: 430px;
+        margin-top: 12px;
+        font-size: 11px;
+      }
+
+      .countdown-card {
+        padding: 15px 12px 16px;
+      }
+
+      .timer-cell + .timer-cell::before {
+        height: 31px;
+      }
+
+      .experience {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+        margin-top: 17px;
+      }
+
+      .jar-scene {
+        width: 230px;
+        height: 220px;
+      }
+
+      .jar-button {
+        transform: scale(0.9);
+      }
+
+      .jar-button:hover,
+      .jar-button:focus-visible {
+        transform: translateY(-5px) scale(0.9);
+      }
+
+      .jar-actions {
+        gap: 9px;
+      }
+
+      .note-card {
+        min-height: 0;
+        padding: 28px 25px;
+      }
+
+      .note-title {
+        font-size: clamp(29px, 8vw, 37px);
+      }
+
+      .note-body {
+        font-size: 12px;
+        line-height: 1.85;
+      }
+
+      .roman-urdu {
+        font-size: clamp(19px, 5.5vw, 23px);
+      }
+
+      .site-footer {
+        padding-top: 21px;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .page-shell {
+        width: calc(100% - 24px);
+      }
+
+      .eyebrow {
+        font-size: 8px;
+        letter-spacing: 0.19em;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      h1.is-exam-day {
+        font-size: 31px;
+      }
+
+      .timer-value {
+        font-size: 33px;
+      }
+
+      .note-card {
+        padding: 25px 21px;
+      }
+
+      .exam-wish {
+        gap: 7px;
+        padding: 0 12px;
+        font-size: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .jar-orb {
+        will-change: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <header class="site-header">
+      <p class="eyebrow">FIRST PAPER • DECEMBER 7</p>
+      <h1 id="mainHeading" aria-live="polite">For Sundas</h1>
+      <p class="subtitle">
+        A quiet jar of calm, focus, and good wishes for your exam week.
+        Tap the jar whenever you need a 10-second pause.
+      </p>
+    </header>
+
+    <section class="countdown-card" aria-labelledby="countdownTitle">
+      <h2 class="countdown-title" id="countdownTitle">Countdown to Paper One</h2>
+      <div class="timer-grid" role="timer" aria-label="Countdown to December 7, 2026 at 9 AM Pakistan time">
+        <div class="timer-cell">
+          <span class="timer-value" id="days">000</span>
+          <span class="timer-label">Days</span>
+        </div>
+        <div class="timer-cell">
+          <span class="timer-value" id="hours">00</span>
+          <span class="timer-label">Hours</span>
+        </div>
+        <div class="timer-cell">
+          <span class="timer-value" id="minutes">00</span>
+          <span class="timer-label">Mins</span>
+        </div>
+        <div class="timer-cell">
+          <span class="timer-value" id="seconds">00</span>
+          <span class="timer-label">Secs</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" aria-label="A jar of encouraging exam notes">
+      <div class="jar-column">
+        <div class="jar-scene">
+          <button
+            class="jar-button"
+            id="jarButton"
+            type="button"
+            aria-label="Open star note 1 of 7"
+            aria-describedby="jarInstruction"
+            aria-controls="noteCard"
+          >
+            <span class="jar-lid" aria-hidden="true"></span>
+            <span class="jar-neck" aria-hidden="true"></span>
+            <span class="jar-vessel" aria-hidden="true">
+              <span class="jar-orb orb-1">✦</span>
+              <span class="jar-orb orb-2">✧</span>
+              <span class="jar-orb orb-3">✦</span>
+              <span class="jar-orb orb-4">✧</span>
+              <span class="jar-orb orb-5">✦</span>
+              <span class="jar-orb orb-6">✧</span>
+            </span>
+          </button>
+        </div>
+
+        <p class="jar-instruction" id="jarInstruction">Tap to draw a little star note.</p>
+
+        <div class="jar-actions">
+          <p class="progress-pill" aria-live="polite" aria-atomic="true">
+            <span class="progress-star" aria-hidden="true">✦</span>
+            <span><span class="progress-count" id="progressCount">0 / 7</span> star notes opened</span>
+          </p>
+
+          <button
+            class="exam-wish"
+            id="examWishButton"
+            type="button"
+            aria-label="Exam Day Wish (December 7)"
+            aria-controls="noteCard"
+          >
+            <span class="button-star" aria-hidden="true">✦</span>
+            <span>Exam Day Wish (December 7)</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <article class="note-card" id="noteCard" aria-live="polite" aria-atomic="true">
+        <div class="note-inner" id="noteInner">
+          <p class="note-kicker" id="noteKicker">A LITTLE CALM, JUST FOR YOU</p>
+          <h2 class="note-title" id="noteTitle">A quiet moment, whenever you need one.</h2>
+          <p class="note-body" id="noteBody">
+            Tap the glowing jar to open a star note. Take a breath, read it slowly,
+            and let the next small step be enough.
+          </p>
+          <div class="couplet-divider" id="coupletDivider" hidden aria-hidden="true">
+            <span>✧</span>
+          </div>
+          <p class="roman-urdu" id="romanUrdu" hidden></p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="site-footer">A little light for the road ahead.</footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const starNotes = [
+        {
+          title: "Note 1 of 7 • Before You Begin",
+          body: "You have put in the quiet hours, and you know far more than exam nerves let you feel right now. Take one slow breath and trust your preparation.",
+          couplet: "Mehnat kabhi raigaan nahi jaati,\nJo dil se tayyari karein unhein manzilein khud raasta deti hain."
+        },
+        {
+          title: "Note 2 of 7 • Late-Night Revision",
+          body: "If your eyes feel tired from staring at notes, close them for thirty seconds, drink a glass of water, and remember that rest is part of doing well.",
+          couplet: "Thak kar ruk jaana haar nahi hota,\nKabhi kabhi thoda theharna safar ko aasaan kar deta hai."
+        },
+        {
+          title: "Note 3 of 7 • Overthinking Reset",
+          body: "You don't have to memorize the entire syllabus in one breath. Focus only on the single page in front of you right now—one topic at a time.",
+          couplet: "Qatra qatra mil kar hi darya banta hai,\nHar chota qadam tumhein kaamyabi ke qareeb laata hai."
+        },
+        {
+          title: "Note 4 of 7 • Morning of December 7",
+          body: "Walk into the hall with your head held high. Read every question calmly, start with what you know best, and let your clarity do the rest.",
+          couplet: "Hosla buland ho toh mushkilein simat jaati hain,\nYaqeen ke saath uthaya gaya har qadam roshan hota hai."
+        },
+        {
+          title: "Note 5 of 7 • Quiet Reminder",
+          body: "No single paper defines your intelligence or your grace, yet I already know you are going to handle this first paper with remarkable strength.",
+          couplet: "Tumhari lagan aur sabr hi tumhari sab se badi taaqat hai,\nHar imtehaan mein tumhara andaaz sab se juda hai."
+        },
+        {
+          title: "Note 6 of 7 • Deep Breath",
+          body: "Inhale for four seconds, hold for four, exhale slowly for six. Unclench your shoulders. You are completely capable of handling whatever appears on that paper.",
+          couplet: "Dil ko sukoon do, khayalon ko halka rakho,\nJo khud par bharosa rakhte hain unke liye raaste khul jaate hain."
+        },
+        {
+          title: "Note 7 of 7 • Always Cheering For You",
+          body: "Wherever I am on December 7, know that someone is quietly praying for your ease, your focus, and that proud smile when you finish your first paper.",
+          couplet: "Duaon mein har pal tumhari kaamyabi ka zikr hai,\nHar imtehaan mein tumhein aasaani mile, bas yahi fikr hai."
+        }
+      ];
+
+      const examDayNote = {
+        title: "Special Note • December 7",
+        body: "Today is Paper One! Take a deep breath, stay calm, and give it your best without rushing. Proud of how hard you worked to get here—go shine, Sundas.",
+        couplet: "Aaj ka din tumhari mehnat ki gawahi dega,\nHar sawal ka jawab tumhare zehen mein khud utarta jayega."
+      };
+
+      const examTime = new Date("2026-12-07T09:00:00+05:00").getTime();
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const mainHeading = document.getElementById("mainHeading");
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+      const examWishButton = document.getElementById("examWishButton");
+
+      const jarButton = document.getElementById("jarButton");
+      const progressCount = document.getElementById("progressCount");
+      const noteInner = document.getElementById("noteInner");
+      const noteKicker = document.getElementById("noteKicker");
+      const noteTitle = document.getElementById("noteTitle");
+      const noteBody = document.getElementById("noteBody");
+      const coupletDivider = document.getElementById("coupletDivider");
+      const romanUrdu = document.getElementById("romanUrdu");
+
+      let examDayHasStarted = false;
+      let nextNoteIndex = 0;
+      const openedNotes = new Set();
+      let noteSwapTimer = null;
+      let noteSwapVersion = 0;
+
+      function pad(value, length = 2) {
+        return String(value).padStart(length, "0");
+      }
+
+      function updateCountdown() {
+        const remaining = Math.max(0, examTime - Date.now());
+        const day = 24 * 60 * 60 * 1000;
+        const hour = 60 * 60 * 1000;
+        const minute = 60 * 1000;
+
+        const days = Math.floor(remaining / day);
+        const hours = Math.floor((remaining % day) / hour);
+        const minutes = Math.floor((remaining % hour) / minute);
+        const seconds = Math.floor((remaining % minute) / 1000);
+
+        daysEl.textContent = pad(days, 2);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+
+        if (remaining === 0 && !examDayHasStarted) {
+          examDayHasStarted = true;
+          mainHeading.textContent = "December 7 Is Here — You've Got This!";
+          mainHeading.classList.add("is-exam-day");
+          examWishButton.classList.add("is-exam-day");
+          examWishButton.setAttribute("aria-label", "Exam Day Wish (December 7) — it's exam day");
+          document.title = "December 7 Is Here — You've Got This!";
+        }
+      }
+
+      function showNote(note, kickerText) {
+        const version = ++noteSwapVersion;
+        window.clearTimeout(noteSwapTimer);
+        noteInner.classList.add("is-changing");
+
+        const updateContent = () => {
+          if (version !== noteSwapVersion) return;
+
+          noteKicker.textContent = kickerText;
+          noteTitle.textContent = note.title;
+          noteBody.textContent = note.body;
+          romanUrdu.textContent = note.couplet;
+          coupletDivider.hidden = !note.couplet;
+          romanUrdu.hidden = !note.couplet;
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              if (version === noteSwapVersion) {
+                noteInner.classList.remove("is-changing");
+              }
+            });
+          });
+        };
+
+        if (reducedMotion.matches) {
+          updateContent();
+        } else {
+          noteSwapTimer = window.setTimeout(updateContent, 145);
+        }
+      }
+
+      jarButton.addEventListener("click", () => {
+        const noteIndex = nextNoteIndex;
+        const note = starNotes[noteIndex];
+
+        openedNotes.add(noteIndex);
+        progressCount.textContent = `${openedNotes.size} / ${starNotes.length}`;
+        nextNoteIndex = (nextNoteIndex + 1) % starNotes.length;
+
+        jarButton.setAttribute(
+          "aria-label",
+          `Open star note ${nextNoteIndex + 1} of ${starNotes.length}`
+        );
+
+        showNote(note, "A STAR NOTE FOR SUNDAS");
+      });
+
+      examWishButton.addEventListener("click", () => {
+        showNote(examDayNote, "A WISH FOR YOUR FIRST PAPER");
+      });
+
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      // Lightweight, twinkling gold starfield drawn on Canvas.
+      const canvas = document.getElementById("starfield");
+      const context = canvas.getContext("2d", { alpha: true });
+
+      if (context) {
+        let stars = [];
+        let canvasWidth = 0;
+        let canvasHeight = 0;
+        let pixelRatio = 1;
+        let animationFrame = 0;
+        let previousTime = 0;
+
+        function makeStar() {
+          return {
+            x: Math.random() * canvasWidth,
+            y: Math.random() * canvasHeight,
+            radius: 0.45 + Math.random() * 1.15,
+            alpha: 0.18 + Math.random() * 0.48,
+            phase: Math.random() * Math.PI * 2,
+            twinkleSpeed: 0.008 + Math.random() * 0.018,
+            drift: 0.03 + Math.random() * 0.11
+          };
+        }
+
+        function drawStars(time) {
+          const delta = previousTime
+            ? Math.min((time - previousTime) / 16.67, 2.5)
+            : 1;
+          previousTime = time;
+
+          context.clearRect(0, 0, canvasWidth, canvasHeight);
+
+          for (const star of stars) {
+            if (!reducedMotion.matches) {
+              star.phase += star.twinkleSpeed * delta;
+              star.y -= star.drift * delta;
+
+              if (star.y < -4) {
+                star.y = canvasHeight + 4;
+                star.x = Math.random() * canvasWidth;
+              }
+            }
+
+            const shimmer = 0.55 + 0.45 * Math.sin(star.phase);
+            const alpha = star.alpha * shimmer;
+
+            context.beginPath();
+            context.fillStyle = `rgba(245, 223, 176, ${alpha})`;
+            context.shadowBlur = star.radius > 1.15 ? 7 : 0;
+            context.shadowColor = "rgba(232, 197, 116, 0.7)";
+            context.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+            context.fill();
+          }
+
+          context.shadowBlur = 0;
+
+          if (!reducedMotion.matches) {
+            animationFrame = window.requestAnimationFrame(drawStars);
+          }
+        }
+
+        function resizeStarfield() {
+          const previousStars = stars;
+          pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+          canvasWidth = window.innerWidth;
+          canvasHeight = window.innerHeight;
+
+          canvas.width = Math.round(canvasWidth * pixelRatio);
+          canvas.height = Math.round(canvasHeight * pixelRatio);
+          context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+          const targetCount = Math.min(
+            130,
+            Math.max(40, Math.round((canvasWidth * canvasHeight) / 10500))
+          );
+
+          stars = Array.from({ length: targetCount }, (_, index) => {
+            return previousStars[index] || makeStar();
+          });
+
+          window.cancelAnimationFrame(animationFrame);
+          previousTime = 0;
+
+          if (reducedMotion.matches) {
+            drawStars(0);
+          } else {
+            animationFrame = window.requestAnimationFrame(drawStars);
+          }
+        }
+
+        window.addEventListener("resize", resizeStarfield, { passive: true });
+        resizeStarfield();
+
+        const handleMotionChange = () => resizeStarfield();
+        if (typeof reducedMotion.addEventListener === "function") {
+          reducedMotion.addEventListener("change", handleMotionChange);
+        } else if (typeof reducedMotion.addListener === "function") {
+          reducedMotion.addListener(handleMotionChange);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
